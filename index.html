@@ -1668,40 +1668,55 @@ if(form){
   }
 }
 
+async function saveSculpyEnquiry(payload){
+  var response=await fetch('https://lztzzdhqghwubygpzcbq.supabase.co/functions/v1/sculp-enquiry',{
+    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),
+    signal:AbortSignal.timeout(15000)
+  });
+  if(!response.ok)throw new Error('database');
+}
+async function sendEnquiryEmail(payload){
+  var response=await fetch('https://formsubmit.co/ajax/sculpstudio.ca@gmail.com',{
+    method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
+    body:JSON.stringify(payload),signal:AbortSignal.timeout(15000)
+  });
+  var result=await response.json();
+  if(!response.ok||(result.success!==true&&result.success!=='true'))throw new Error('email');
+}
+
+var enquiryAttempt;
 if(form)form.addEventListener('submit',async function(event){
   event.preventDefault();
   if(this.dataset.sending==='true'||!this.reportValidity())return;
   var data=new FormData(this);
   if(data.get('_honey'))return;
-  Object.keys(attribution).forEach(function(key){data.set(key,attribution[key]);});
   var button=this.querySelector('button[type="submit"]'),error=root.querySelector('#enquiry-error');
   data.set('_subject','SCULP enquiry — '+data.get('service')+' — '+(data.get('date')||'Date to be confirmed'));
+  var emailPayload={...Object.fromEntries(data.entries()),...attribution};
+  var submissionKey=JSON.stringify(emailPayload);
+  if(!enquiryAttempt||enquiryAttempt.key!==submissionKey){
+    enquiryAttempt={key:submissionKey,id:crypto.randomUUID(),saved:false,emailed:false};
+  }
+  var attempt=enquiryAttempt;
+  var leadPayload={...emailPayload,submission_id:attempt.id,referrer:document.referrer||''};
   error.hidden=true;this.dataset.sending='true';button.disabled=true;button.textContent='Sending…';this.setAttribute('aria-busy','true');
   try{
-    // Persist a real lead first. FormSubmit email remains as the existing notification.
-    var submissionId=this.dataset.submissionId||(this.dataset.submissionId=crypto.randomUUID());
-    var leadPayload=Object.fromEntries(data.entries());
-    leadPayload.submission_id=submissionId;
-    leadPayload.referrer=document.referrer||'';
-    var saved=await fetch('https://lztzzdhqghwubygpzcbq.supabase.co/functions/v1/sculp-enquiry',{
-      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(leadPayload)
-    });
-    if(!saved.ok)throw new Error('database');
-    var response=await fetch('https://formsubmit.co/ajax/sculpstudio.ca@gmail.com',{
-      method:'POST',headers:{'Accept':'application/json','Content-Type':'application/json'},
-      body:JSON.stringify(Object.fromEntries(data.entries()))
-    });
-    var result=await response.json();
-    if(!response.ok||(result.success!==true&&result.success!=='true')){
-      throw new Error(/activat/i.test(result.message||'')?'activation':'send');
+    // Start both requests independently and remember which one succeeded for a retry.
+    await Promise.allSettled([
+      attempt.saved||saveSculpyEnquiry(leadPayload).then(function(){attempt.saved=true;}),
+      attempt.emailed||sendEnquiryEmail(emailPayload).then(function(){attempt.emailed=true;})
+    ]);
+    if(attempt.saved&&attempt.emailed){
+      this.reset();enquiryAttempt=undefined;
+      history.pushState(null,'','#enquiry-sent');route();
+      root.querySelector('#enquiry-sent-title').focus({preventScroll:true});
+      return;
     }
-    this.reset();delete this.dataset.submissionId;
-    history.pushState(null,'','#enquiry-sent');route();
-    root.querySelector('#enquiry-sent-title').focus({preventScroll:true});
-  }catch(err){
-    error.textContent=err.message==='database'?'We could not save your enquiry. Your details are still here. Please try again or email us directly.':err.message==='activation'
-      ?'Our enquiry form is awaiting email verification. Please email sculpstudio.ca@gmail.com directly. Your details have been kept here.'
-      :'We could not confirm your submission. Your details have been kept here. Please try again or email sculpstudio.ca@gmail.com directly.';
+    error.textContent=attempt.saved
+      ?'Your enquiry was saved. We could not confirm the email notification. You can retry the notification below.'
+      :attempt.emailed
+        ?'The email notification was accepted. We could not confirm that your enquiry was saved in our system. You can retry saving it below.'
+        :'We could not confirm receipt. Your details are still here. Please try again or email us directly.';
     error.hidden=false;error.scrollIntoView({behavior:'smooth',block:'center'});
   }finally{
     this.dataset.sending='false';button.disabled=false;button.textContent='Send enquiry →';this.removeAttribute('aria-busy');
