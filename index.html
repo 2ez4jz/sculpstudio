@@ -772,7 +772,7 @@
   <div class="eyebrow">SCULP Occasions</div>
   <h1>Beauty for life,<br>camera, and learning.</h1>
   <p class="lead">Styling services for events, personal appointments, commercial projects and photoshoots — plus private and group education.</p>
-  <div class="actions"><a class="button fill" href="#book">Enquire</a><a class="button" href="#occasion-styling">Explore services</a></div>
+  <div class="actions"><a class="button fill" href="#book">Enquire</a><a class="button" href="#occasions?section=occasion-styling">Explore services</a></div>
   <div class="occasion-gallery" aria-label="Occasion, beauty, editorial, and red carpet work">
     <figure><div class="photo"><img src="assets/images/editorial/editorial-02.webp" alt="Sculptural paired beauty portrait" width="1080" height="1619" loading="lazy" decoding="async"></div></figure>
     <figure><div class="photo"><img src="assets/images/editorial/editorial-15.webp" alt="Full-length editorial fashion styling in yellow and black" width="1080" height="1723" loading="lazy" decoding="async"></div></figure>
@@ -1546,7 +1546,9 @@ var root=document.getElementById('sculp-site');if(!root)return;
 var pages=['home','bridal','occasions','portfolio','artist-portfolios','team','about','book','enquiry-sent'];
 
 function getHashParts(){
-  var raw=location.hash.slice(1),parts=raw.split('?');
+  var raw=location.hash.slice(1);
+  if(raw==='occasion-styling')raw='occasions?section=occasion-styling';
+  var parts=raw.split('?');
   return {page:parts[0],params:new URLSearchParams(parts[1]||'')};
 }
 
