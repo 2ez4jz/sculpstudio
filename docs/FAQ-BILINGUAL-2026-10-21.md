@@ -37,7 +37,7 @@ Send us your wedding date, getting-ready location, preferred artist and requeste
 
 请提供婚礼日期、准备地点、希望预约的化妆师和所需服务。团队将确认档期并协助完成预订。
 
-Anchor: `/faq/#book-bridal`
+Link: `/faq/?section=book-bridal`
 
 ### How far in advance should I book?
 
@@ -47,7 +47,7 @@ We recommend reaching out as soon as your wedding date is confirmed, especially 
 
 建议在婚礼日期确定后尽早联系，尤其是婚礼旺季。
 
-Anchor: `/faq/#when-to-book`
+Link: `/faq/?section=when-to-book`
 
 ### Can I request a specific artist?
 
@@ -57,7 +57,7 @@ You are welcome to request your preferred SCULP artist. Availability depends on 
 
 可以指定希望预约的 SCULP 化妆师，具体取决于婚礼日期和档期。
 
-Anchor: `/faq/#choose-artist`
+Link: `/faq/?section=choose-artist`
 
 ### How is my booking confirmed?
 
@@ -67,7 +67,7 @@ Your booking is confirmed according to the terms in your booking agreement. An e
 
 预订以双方确认的协议及相关条件为准。仅提交询盘并不代表档期已锁定。
 
-Anchor: `/faq/#booking-confirmation`
+Link: `/faq/?section=booking-confirmation`
 
 ## Bridal Services & Packages / 新娘服务与套餐
 
@@ -79,7 +79,7 @@ Our Bridal Trial, Half Day and Full Day options are designed for different needs
 
 Bridal Trial、Half Day 和 Full Day 适合不同的婚礼需求。提供时间安排和理想造型后，团队可以协助选择。
 
-Anchor: `/faq/#choose-package`
+Link: `/faq/?section=choose-package`
 
 ### What is included in the Full Day service?
 
@@ -89,7 +89,7 @@ Please refer to our current Full Day service description for coverage and stylin
 
 请参考官网最新 Full Day 服务介绍，具体服务时长和造型安排以预订确认为准。
 
-Anchor: `/faq/#full-day`
+Link: `/faq/?section=full-day`
 
 ### Can I add bridal party or family services?
 
@@ -99,7 +99,7 @@ Additional services may be arranged depending on the number of guests, required 
 
 可以根据人数、时间安排及化妆师档期增加相关服务。
 
-Anchor: `/faq/#bridal-party`
+Link: `/faq/?section=bridal-party`
 
 ### Are there any additional charges?
 
@@ -109,7 +109,7 @@ Additional charges may apply depending on travel, timing, location or requested 
 
 交通、时间、地点及附加服务可能产生额外费用，具体以正式报价为准。
 
-Anchor: `/faq/#additional-charges`
+Link: `/faq/?section=additional-charges`
 
 ## Bridal Trials & Preparation / 试妆与准备
 
@@ -121,7 +121,7 @@ Your trial is an opportunity to explore your preferred makeup and hairstyle, dis
 
 试妆用于探索理想妆发、交流参考风格，并与化妆师调整细节。
 
-Anchor: `/faq/#trial-experience`
+Link: `/faq/?section=trial-experience`
 
 ### When should I schedule my bridal trial?
 
@@ -131,7 +131,7 @@ We recommend arranging your trial sufficiently ahead of your wedding to allow ti
 
 建议在婚礼前留出充分时间，以便沟通、试妆及调整。
 
-Anchor: `/faq/#trial-timing`
+Link: `/faq/?section=trial-timing`
 
 ### What should I bring to my trial?
 
@@ -141,7 +141,7 @@ Bring inspiration photos, images of your wedding dress and accessories, and any 
 
 建议准备妆发参考图、婚纱及配饰照片，以及希望沟通的个人偏好。
 
-Anchor: `/faq/#bring-to-trial`
+Link: `/faq/?section=bring-to-trial`
 
 ### Can I request a particular makeup style?
 
@@ -151,7 +151,7 @@ Absolutely. We encourage you to share inspiration images so your artist can tail
 
 当然可以。欢迎提供参考图片，化妆师会结合个人特点和偏好设计造型。
 
-Anchor: `/faq/#makeup-style`
+Link: `/faq/?section=makeup-style`
 
 ## Wedding Day Experience / 婚礼当天
 
@@ -163,7 +163,7 @@ On-location arrangements can be discussed when you enquire. Please share your ve
 
 可在咨询时沟通上门服务，请提供地点和时间以确认安排。
 
-Anchor: `/faq/#on-location`
+Link: `/faq/?section=on-location`
 
 ### Can I change my makeup or hairstyle during the wedding?
 
@@ -173,7 +173,7 @@ Look changes depend on your selected service, coverage and wedding schedule. Ple
 
 是否能够换妆或换发型取决于所选服务、时长和婚礼时间表。
 
-Anchor: `/faq/#look-changes`
+Link: `/faq/?section=look-changes`
 
 ### How is the wedding-day beauty timeline planned?
 
@@ -183,7 +183,7 @@ Our team can coordinate the beauty schedule based on your ceremony time, getting
 
 团队会结合仪式时间、准备地点和服务人数协调妆发时间安排。
 
-Anchor: `/faq/#beauty-timeline`
+Link: `/faq/?section=beauty-timeline`
 
 ### What if my wedding-day schedule changes?
 
@@ -193,7 +193,7 @@ Please inform our team as early as possible. We will review possible adjustments
 
 请尽早通知团队，我们将根据已经确认的服务安排评估调整方案。
 
-Anchor: `/faq/#schedule-changes`
+Link: `/faq/?section=schedule-changes`
 
 ## Policies & Other Questions / 政策与其他问题
 
@@ -205,7 +205,7 @@ Your final quotation reflects your selected artist, services, event schedule, lo
 
 最终报价由化妆师、服务项目、时间、地点及额外需求共同决定。
 
-Anchor: `/faq/#final-price`
+Link: `/faq/?section=final-price`
 
 ### Can I reschedule or cancel my booking?
 
@@ -215,7 +215,7 @@ Rescheduling and cancellation requests are handled according to the terms agreed
 
 改期和取消需遵循预订时双方确认的相关条款。
 
-Anchor: `/faq/#reschedule-cancel`
+Link: `/faq/?section=reschedule-cancel`
 
 ### Do you accommodate skin sensitivities or allergies?
 
@@ -225,7 +225,7 @@ Please inform your artist about known allergies or sensitivities before your app
 
 如有已知过敏或敏感问题，请在预约前告知化妆师，以便提前沟通适合的方案。
 
-Anchor: `/faq/#skin-sensitivities`
+Link: `/faq/?section=skin-sensitivities`
 
 ### How can I contact SCULP Studio?
 
@@ -235,7 +235,7 @@ You can contact our team through the official enquiry form on the SCULP Studio w
 
 您可以通过 SCULP Studio 官网询盘表单联系团队。
 
-Anchor: `/faq/#contact-sculp`
+Link: `/faq/?section=contact-sculp`
 
 ## The Bridal Journey / 新娘体验旅程
 

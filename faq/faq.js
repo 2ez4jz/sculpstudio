@@ -76,19 +76,43 @@
       if (item.open && !searching) track('faq_open', { question_id: item.id, category: item.closest('.faq-category').id });
     });
   });
-  function openHash() {
-    var id;
-    try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) { return; }
-    var target = document.getElementById(id);
-    if (!target || (!target.classList.contains('faq-item') && !target.classList.contains('faq-category'))) return;
+  function openSection(moveFocus) {
+    var url = new URL(location.href);
+    var id = url.searchParams.get('section');
+    if (url.hash) {
+      try { id = decodeURIComponent(url.hash.slice(1)); } catch (e) { return; }
+    }
+    var target = id && document.getElementById(id);
+    if (!target || !(target.matches('.faq-item, .faq-category') || id === 'guide' || id === 'faq-answers')) return;
+    if (url.hash) {
+      url.hash = '';
+      url.searchParams.set('section', id);
+      history.replaceState(history.state, '', url);
+    }
     if (input.value) { input.value = ''; filter(); }
     if (target.classList.contains('faq-item')) target.open = true;
-    activeCategory(target.classList.contains('faq-category') ? target.id : target.closest('.faq-category').id);
+    var category = target.closest('.faq-category');
+    if (category) activeCategory(category.id);
+    if (moveFocus) {
+      var focusTarget = target.matches('.faq-item') ? target.querySelector('summary') : target;
+      if (focusTarget === target) focusTarget.setAttribute('tabindex', '-1');
+      focusTarget.focus({ preventScroll: true });
+    }
     requestAnimationFrame(function () { target.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block: 'start' }); });
   }
-  window.addEventListener('hashchange', openHash);
-  openHash();
-  links.forEach(function (link) { link.addEventListener('click', function () { activeCategory(link.dataset.category); }); });
+  root.addEventListener('click', function (event) {
+    var link = event.target.closest('a[href^="/faq/?section="]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    var nextUrl = new URL(location.href);
+    nextUrl.hash = '';
+    nextUrl.searchParams.set('section', new URL(link.href).searchParams.get('section'));
+    if (nextUrl.href !== location.href) history.pushState(null, '', nextUrl);
+    openSection(true);
+  });
+  window.addEventListener('hashchange', function () { openSection(false); });
+  window.addEventListener('popstate', function () { openSection(false); });
+  openSection(false);
   if ('IntersectionObserver' in window) {
     var visible = new Set();
     var observer = new IntersectionObserver(function (entries) {
@@ -222,7 +246,7 @@
   else if (reduce.addListener) reduce.addListener(motionPreferenceChanged);
   root.addEventListener('click', function (e) {
     var a = e.target.closest('a');
-    if (a && (a.getAttribute('href') || '').startsWith('/#book')) track('faq_enquiry_click', { placement: a.dataset.enquiry || 'navigation' });
+    if (a && (a.getAttribute('href') || '').startsWith('/book/')) track('faq_enquiry_click', { placement: a.dataset.enquiry || 'navigation' });
   });
   track('faq_view');
 })();

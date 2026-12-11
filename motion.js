@@ -19,7 +19,6 @@
     if(!ticking){ticking=true;requestAnimationFrame(updateProgress)}
   },{passive:true});
   window.addEventListener('resize',updateProgress,{passive:true});
-  window.addEventListener('hashchange',function(){requestAnimationFrame(updateProgress)});
   updateProgress();
 
   if(!reduce&&'IntersectionObserver' in window){
